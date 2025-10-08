@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raiz e Sabor</title>
+    <style>
+        :root {
+            --cor-principal: #8B0000;
+            --cor-secundaria: #FFD700;
+            --cor-fundo: #F8F8F8;
+            --cor-texto: #333333;
+            --cor-cinza: #666666;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+        }
+
+        /* --- HEADER e NAVEGAÇÃO --- */
+        header {
+            background-color: var(--cor-principal);
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 1.8em;
+            letter-spacing: 2px;
+            margin: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--cor-secundaria);
+        }
+
+        /* --- HERO/BANNER --- */
+        .hero {
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            filter: brightness(60%);
+        }
+
+        .hero-content {
+            z-index: 1;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero h2 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 3px var(--cor-principal);
+        }
+
+        .hero p {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .btn {
+            background-color: var(--cor-secundaria);
+            color: var(--cor-principal);
+            padding: 15px 40px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background-color 0.3s, transform 0.2s;
+            letter-spacing: 1px;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #e0b400;
+            transform: translateY(-2px);
+        }
+
+        /* --- ESTRUTURA GERAL --- */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 50px auto;
+        }
+
+        h3 {
+            font-size: 2.2em;
+            color: var(--cor-principal);
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 4px solid var(--cor-secundaria);
+            display: block;
+            padding-bottom: 10px;
+        }
+
+        /* --- SEÇÃO VALORES --- */
+        .valores {
+            display: flex;
+            justify-content: space-between;
+            text-align: center;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .valor-item {
+            flex-basis: 33%;
+            padding: 30px 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid var(--cor-secundaria);
+        }
+
+        .valor-item h4 {
+            color: var(--cor-principal);
+            font-size: 1.5em;
+            margin-top: 0;
+        }
+
+        /* --- SEÇÃO PRODUTOS --- */
+        .produtos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .produto-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .produto-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .produto-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--cor-fundo);
+        }
+
+        .produto-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .produto-info h4 {
+            color: var(--cor-principal);
+            margin-top: 0;
+            font-size: 1.6em;
+        }
+
+        .btn-detalhe {
+            display: inline-block;
+            background-color: var(--cor-cinza);
+            color: white;
+            padding: 10px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-detalhe:hover {
+            background-color: var(--cor-principal);
+        }
+
+        .produto-card.futuro .btn-detalhe {
+            background-color: #A9A9A9;
+            cursor: default;
+        }
+
+        /* --- SEÇÃO HISTÓRIA/SUSTENTABILIDADE --- */
+        .full-width-section {
+            margin: 80px 0;
+            background-color: white;
+            padding-top: 40px;
+            padding-bottom: 60px;
+            text-align: center;
+        }
+
+        .full-width-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            margin-bottom: 40px;
+        }
+
+        .historia-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: left;
+            padding: 0 20px;
+        }
+
+        .historia-content h4 {
+            color: var(--cor-principal);
+            border-left: 5px solid var(--cor-secundaria);
+            padding-left: 10px;
+            font-size: 1.8em;
+            margin-top: 30px;
+        }
+
+        .meta-destaque {
+            font-style: italic;
+            font-weight: bold;
+            color: var(--cor-cinza);
+            margin-top: 30px;
+            border-top: 1px dashed #ccc;
+            padding-top: 20px;
+        }
+
+        /* --- SEÇÃO RECEITAS --- */
+        .receitas-intro {
+            text-align: center;
+            font-size: 1.1em;
+            margin-bottom: 40px;
+            color: var(--cor-cinza);
+        }
+
+        .receita-destaque {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+
+        .receita-destaque img {
+            width: 40%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .receita-destaque h4 {
+            color: var(--cor-principal);
+            font-size: 1.8em;
+        }
+        
+        /* --- FORMULÁRIO DE CONTATO --- */
+        #contato form {
+            max-width: 600px;
+            margin: 20px auto;
+            display: grid;
+            gap: 15px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        #contato input[type="text"],
+        #contato input[type="email"],
+        #contato textarea {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+        
+        #contato textarea {
+            resize: vertical;
+        }
+        
+        #contato button[type="submit"] {
+            font-size: 1.1em;
+            cursor: pointer;
+        }
+
+
+        /* --- RODAPÉ --- */
+        footer {
+            background-color: var(--cor-texto);
+            color: white;
+            text-align: center;
+            padding: 25px 0;
+            font-size: 0.9em;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Raiz e Sabor</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#produtos">Produtos</a>
+            <a href="#historia">Nossa História</a>
+            <a href="#receitas">Receitas</a>
+            <a href="#contato">Contato</a>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>O Autêntico Sabor do Brasil na Sua Mesa.</h2>
+            <p>Molhos gourmet 100% naturais, valorizando ingredientes nacionais para uma experiência premium.</p>
+            <a href="#produtos" class="btn">Conheça Nossa Linha Gourmet</a>
+        </div>
+        <img class="hero-bg" src="banner_origem_natural.jpg" alt="Plantação verde exuberante ao nascer do sol.">
+    </section>
+
+    <div class="container">
+
+        <section class="valores">
+            <h3 style="display: none;">Destaques</h3>
+            <div class="valor-item">
+                <h4>Naturalidade</h4>
+                <p>Ingredientes frescos, **sem aditivos artificiais**, valorizando a qualidade e o sabor autêntico.</p>
+            </div>
+            <div class="valor-item">
+                <h4>Origem Brasileira</h4>
+                <p>Valorização de **produtores locais** e ingredientes 100% nacionais, fortalecendo a culinária brasileira.</p>
+            </div>
+            <div class="valor-item">
+                <h4>Sabor Autêntico</h4>
+                <p>Receitas **exclusivas** com toque gourmet, feitas para elevar suas carnes bovinas, suínas e aves.</p>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="produtos">
+            <h3>Linha Gourmet Sabor do Brasil</h3>
+            <div class="produtos-grid">
+                
+                <div class="produto-card">
+                    <img src="img_produto_molho_carne.jpg" alt="Molho Gourmet, textura rica escorrendo sobre carne.">
+                    <div class="produto-info">
+                        <h4>Molho Cítrico Defumado</h4>
+                        <p>O toque agridoce perfeito para carnes suínas e aves. Feito com ingredientes 100% naturais.</p>
+                        <a href="#" class="btn-detalhe">Ver Ingredientes e Tabela Nutricional</a>
+                    </div>
+                </div>
+
+                <div class="produto-card">
+                    <img src="img_produto_especiarias.jpg" alt="Pimentas e especiarias secas dispostas em prancha de madeira.">
+                    <div class="produto-info">
+                        <h4>Barbecue Premium com Toque de Cachaça</h4>
+                        <p>Linha gourmet diferenciada, focada no público que busca produtos premium e sabor único.</p>
+                        <a href="#" class="btn-detalhe">Ver Ingredientes e Tabela Nutricional</a>
+                    </div>
+                </div>
+
+                <div class="produto-card futuro">
+                    <img src="img_futuro_frutas_brasileiras.jpg" alt="Frutas brasileiras como caju e cupuaçu, coloridas e frescas.">
+                    <div class="produto-info">
+                        <h4>Desenvolvimento de Produto: Linhas Sazonais</h4>
+                        <p>Em breve, explore molhos para churrasco com frutas brasileiras, como **cupuaçu e caju**, uma estratégia de inovação.</p>
+                        <a href="#" class="btn-detalhe" style="background-color: #A9A9A9; cursor: default;">Aguarde o Lançamento</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="historia" class="full-width-section">
+            <h3>Compromisso com o Brasil e a Sustentabilidade</h3>
+            <img class="full-width-img" src="banner_sustentabilidade.jpg" alt="Mão de um agricultor colhendo ingredientes frescos.">
+            <div class="historia-content">
+                <h4>Nossa Missão e Visão</h4>
+                <p>Oferecemos molhos gourmet de alta qualidade, valorizando a culinária brasileira e buscando ser **referência em molhos naturais e premium no Sul e Sudeste do Brasil até 2028**.</p>
+                
+                <h4>Naturalidade e Sustentabilidade</h4>
+                <p>Adotamos **práticas responsáveis em toda a cadeia produtiva**, garantindo a **rastreabilidade** dos nossos ingredientes. Isso reforça nosso valor de **Respeito ao Cliente** com transparência e qualidade.</p>
+                
+                <p class="meta-destaque">Objetivo Geral: Consolidar a marca como referência em molhos gourmet naturais no Sul e Sudeste.</p>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="receitas">
+            <h3>Inspiração Gourmet e Parcerias</h3>
+            <p class="receitas-intro">Fortalecemos a marca através de **parcerias com chefs e restaurantes de alta gastronomia**, levando o nosso sabor autêntico ao mercado premium.</p>
+            
+            <div class="receita-destaque">
+                <img src="img_receita_chef.jpg" alt="Prato gourmet finalizado por chef parceiro.">
+                
+                <div class="info">
+                    <h4>Estratégia: Co-criação de Receitas</h4>
+                    <p>Essa é a base da nossa **penetração de mercado**. Desenvolvida em conjunto com parceiros, esta receita utiliza a acidez e o toque defumado do nosso molho para um resultado inesquecível. Confira o passo a passo!</p>
+                    <p>Acompanhe nosso **marketing digital** com foco em origem natural e ingredientes brasileiros.</p>
+                    <a href="#" class="btn-detalhe">Ver Receita Completa</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato">
+            <h3>Contato e Distribuição (Parcerias Estratégicas)</h3>
+            <p>Seja um parceiro! Estamos focados em entrar com força nas **grandes redes de supermercados e restaurantes do Sul e Sudeste**, que são a região alvo inicial.</p>
+            <p style="font-style: italic; color: var(--cor-principal); margin-bottom: 25px;">O poder de barganha dos clientes é alto (grandes redes negociam preços agressivos), mas nossa qualidade é nosso diferencial.</p>
+            
+            <form>
+                <input type="text" placeholder="Seu Nome/Nome da Empresa" required>
+                <input type="email" placeholder="Seu E-mail" required>
+                <textarea placeholder="Mensagem: (Distribuição, Parceria com Chef, Fornecedor ou Dúvida)" rows="5"></textarea>
+                <button type="submit" class="btn" style="background-color: var(--cor-principal); color: white;">Enviar Mensagem</button>
+            </form>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Raiz e Sabor. **foco no Sul e Sudeste**.</p>
+    </footer>
+
+</body>
+</html>
